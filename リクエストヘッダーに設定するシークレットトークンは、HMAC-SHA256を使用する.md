@@ -19,7 +19,7 @@ crypto.createHmac( algorithm, key, options )
   Return Type: Hmacオブジェクトを返します。以下の例は、 crypto.createHmac() メソッドの使用を示しています。 
 </div>
 <div>
-  SecretToken Example:
+  <p>SecretToken Example:</p>
 </div>
 
 ```javascript
