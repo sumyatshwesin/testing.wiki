@@ -75,6 +75,16 @@ puts encrypted_data
 
 #=> XNZCtOyxmx5L7Eir2r4xP300ODbhJER4rCm97uKx73k=
 
-curl -H "Access-token: XNZCtOyxmx5L7Eir2r4xP300ODbhJER4rCm97uKx73k="
-http://localhost:3000/api/v1/downloads/chatbots?from_year_month=2023-01&to_year_month=2023-01
+require 'json'
+
+from_year_month = '2023-01'
+to_year_month = '2023-01'
+header_name = 'Access-token'
+header_value = encrypted_data
+
+url = "http://localhost:3000/api/v1/downloads/chatbots?from_year_month=#{from_year_month}&to_year_month=#{to_year_month}"
+
+response = `curl -H "#{header_name}: #{header_value}" "#{url}"`
+
+puts JSON.parse(response)
 ```
