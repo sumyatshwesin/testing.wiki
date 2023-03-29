@@ -45,9 +45,6 @@ const encryptedSecretKey = Buffer.from(digest).toString('base64');
 console.log(encryptedSecretKey);
 
 #=> XNZCtOyxmx5L7Eir2r4xP300ODbhJER4rCm97uKx73k=
-
-curl -H "Access-token: XNZCtOyxmx5L7Eir2r4xP300ODbhJER4rCm97uKx73k="
-http://localhost:3000/api/v1/downloads/chatbots?from_year_month=2023-01&to_year_month=2023-01
 ```
 ### 2.Ruby暗号化されたパラメータとシークレットキー
 ### 参考リンク:https://ruby-doc.org/stdlib-2.4.0/libdoc/openssl/rdoc/OpenSSL/HMAC.html#method-c-digest
