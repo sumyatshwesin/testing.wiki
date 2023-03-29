@@ -32,7 +32,7 @@ const crypto = require('crypto');
 const params = 'from_year_month=2023-01&to_year_month=2023-01';
 const key = 'abc';
 
-// // Calling createHmac method
+// Calling createHmac method
 const hmac = crypto.createHmac('sha256', params);
 
 // updating key
