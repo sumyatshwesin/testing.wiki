@@ -1,4 +1,5 @@
 ## リクエストヘッダーに設定するシークレットトークンは、HMAC-SHA256を使用する
+### 1.Javascript暗号化されたパラメータとシークレットキー
 ### 参考リンク:https://www.geeksforgeeks.org/node-js-crypto-createhmac-method/
 ### Node.js crypto.createHmac() メソッド
 <p>crypto.createHmac () メソッドは、指定された「アルゴリズム」と「キー」を使用する Hmac オブジェクトを作成するために使用されます。</p>
@@ -18,18 +19,12 @@ crypto.createHmac( algorithm, key, options )
 </ul>
   Return Type: Hmacオブジェクトを返します。以下の例は、 crypto.createHmac() メソッドの使用を示しています。 
 </div>
-<div>
-  <p>SecretToken Example:</p>
-</div>
+<div><p>Javascript Example:</p></div>
 
 ```javascript
-curl -H "Access-token: XNZCt..."
+curl -H "Access-token: XNZCtOyxmx5L7Eir2r4xP300ODbhJER4rCm97uKx73k="
 http://localhost:3000/api/v1/downloads/chatbots?from_year_month=2023-01&to_year_month=2023-01
-```
 
-<div style="padding-top: 10px;">例：</div>
-
-```javascript
 // Includes crypto module
 const crypto = require('crypto');
 
@@ -51,6 +46,35 @@ const encryptedSecretKey = Buffer.from(digest).toString('base64');
 
 // Displays output
 console.log(encryptedSecretKey);
+
+#=> XNZCtOyxmx5L7Eir2r4xP300ODbhJER4rCm97uKx73k=
+```
+### 2.Ruby暗号化されたパラメータとシークレットキー
+### 参考リンク:https://ruby-doc.org/stdlib-2.4.0/libdoc/openssl/rdoc/OpenSSL/HMAC.html#method-c-digest
+### OpenSSL::HMAC
+<p>OpenSSL::HMAC を使用すると、ハッシュベースのメッセージ認証コード (HMAC) を計算できます。これは、ハッシュ関数とキーの組み合わせを含むメッセージ認証コード (MAC) の一種です。[HMAC](https://ruby-doc.org/stdlib-2.4.0/libdoc/openssl/rdoc/OpenSSL/HMAC.html)を使用して、メッセージの完全性と信頼性を検証できます。</p>
+
+<p>OpenSSL::HMAC はOpenSSL::Digestと同様のインターフェースを持っています。</p>
+
+### digest(digest, key, data) → aString
+<p>認証コードをバイナリ文字列として返します。digestパラメータは 、使用するダイジェスト アルゴリズムを指定します。これは、アルゴリズム名またはOpenSSL::Digestのインスタンスを表す文字列です。</p>
+<div><p>Ruby Example:</p></div>
+
+```Ruby
+curl -H "Access-token: XNZCtOyxmx5L7Eir2r4xP300ODbhJER4rCm97uKx73k="
+http://localhost:3000/api/v1/downloads/chatbots?from_year_month=2023-01&to_year_month=2023-01
+
+require 'openssl'
+require 'base64'
+
+# Define your secret key
+key = 'abc'
+
+# Encrypt the data
+params = 'from_year_month=2023-01&to_year_month=2023-01'
+digest = OpenSSL::HMAC.digest('SHA256', params, key)
+encrypted_data = Base64.strict_encode64(digest)
+puts encrypted_data
 
 #=> XNZCtOyxmx5L7Eir2r4xP300ODbhJER4rCm97uKx73k=
 ```
